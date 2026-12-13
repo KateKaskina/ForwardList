@@ -1,0 +1,9 @@
+build/
+cmake-build-*/
+.vs/
+.vscode/
+out/
+*.exe
+*.obj
+*.pdb
+*.user
