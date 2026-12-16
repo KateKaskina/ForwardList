@@ -167,6 +167,53 @@ public:
 		
 		return iterator(prev.cur->next);// возвращаем итератор на следующий после удаленного
 	}
+
+	// Слияние отсортированного списка other в текущий отсортированный список
+// Время: O(n), Дополнительная память: O(1)
+	void merge(ForwardList& other) {
+		// Если передали сам список или второй список пуст — делать нечего
+		if (this == &other || other.first == nullptr) {
+			return;
+		}
+		// Если текущий список пуст, просто забираем все узлы у other за O(1)
+		if (first == nullptr) {
+			first = other.first;
+			other.first = nullptr;
+			return;
+		}
+
+		Node dummy; // Фиктивный узел на стеке (требует конструктор по умолчанию Node())
+		Node* tail = &dummy;
+
+		Node* l1 = first;
+		Node* l2 = other.first;
+
+		// Один проход по обоим спискам с перенаправлением указателей
+		while (l1 != nullptr && l2 != nullptr) {
+			if (l1->data <= l2->data) {
+				tail->next = l1;
+				l1 = l1->next;
+			}
+			else {
+				tail->next = l2;
+				l2 = l2->next;
+			}
+			tail = tail->next;
+		}
+
+		// Прицепляем оставшийся хвост непустого списка
+		if (l1 != nullptr) {
+			tail->next = l1;
+		}
+		else {
+			tail->next = l2;
+		}
+
+		// Обновляем голову текущего списка и «опустошаем» второй,
+		// чтобы деструктор other не удалил перенесенные узлы
+		first = dummy.next;
+		other.first = nullptr;
+	}
 };
 
 
